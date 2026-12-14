@@ -314,6 +314,33 @@ does not change how `OPENCV_DNN` is built or pinned.
 - Proves: nothing technical; it is a compatibility decision and is specified as
   one.
 
+## MIGraphX precompiled `.mxr` loading — specified
+
+**Status: Specified** — packet at
+`specs/2026-12-14-migraphx-mxr-loading/`, branch
+`feature/migraphx-mxr-loading`. Implementation has not started.
+
+Goal: make the standalone `MIGRAPHX` backend consume compiled `.mxr` programs
+only, mirroring TensorRT's `.engine` boundary: ONNX conversion happens
+out-of-band with `migraphx-driver`, and loading plus inference never parse ONNX
+or compile at startup.
+
+Scope:
+
+- Load target-specific `.mxr` artifacts (`ref` for CPU, `gpu` with offload copy
+  for GPU); reject ONNX, uncompiled, corrupt, or wrong-target artifacts without
+  fallback or auto-conversion.
+- Preserve metadata and output parity, with the artifact's fixed shapes
+  authoritative.
+- Convert test fixtures out-of-band, keep CPU-only CI usable, and require GPU
+  evidence on a ROCm host.
+- Update backend inventory, generated docs, the manual model-format table,
+  Docker test flow, and changelog.
+
+Exit criteria: MIGraphX tests pass with `.mxr` only; no ONNX parsing remains in
+the backend; CPU and GPU validation evidence recorded; docs and inventory agree
+on `.mxr`.
+
 ## Specification Rule
 
 Create a dated `specs/YYYY-MM-DD-feature-name/` packet for active work that is
@@ -356,6 +383,10 @@ with its feature packet; Phase 1 remains `Next`._
 _Revision: 2026-09-17 - added the Native Engine Track (N0-N3) as a parallel
 track without renumbering Phases 1-6; named the track's design reference and
 moved dynamic shapes into Phase N2 explicitly._
+
+_Revision: 2026-12-14 - specified MIGraphX precompiled `.mxr` loading in
+`specs/2026-12-14-migraphx-mxr-loading/` (TensorRT-style `.mxr`-only model
+boundary)._
 
 ## SDK base consolidation — in validation
 
