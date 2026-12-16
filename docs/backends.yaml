@@ -242,3 +242,19 @@ backends:
     gpu_note: "opt-in at build time with -DNEURIPLO_NERT_CUDA=ON (needs nvcc); CPU by default"
     is_default: true
     experimental: true
+
+  - id: XSE
+    name: XSE (XLA Serving Engine, experimental)
+    version_var: XSE_VERSION
+    setup_script: null
+    setup_note: "experimental, requires building openxla/xla-serving from source; no official releases yet"
+    dir_var: XSE_DIR
+    dir_default: "$DEPENDENCY_ROOT/xse"
+    dockerfile: null
+    test_exe: XSEInferTest
+    model_format: "XLA SavedModel bundle (StableHLO + Orbax checkpoint)"
+    model_source: "exported via `xla_saved_model.save()` from JAX/Flax/Keras or PyTorch via torchax"
+    arch: [x86_64]
+    gpu: false
+    gpu_note: "opt-in with CUDA PJRT plugin; TPU requires Cloud TPU VM"
+    experimental: true

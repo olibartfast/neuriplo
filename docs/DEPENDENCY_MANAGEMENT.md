@@ -24,6 +24,7 @@ Run `python3 scripts/gen_backend_docs.py` to regenerate all auto-generated secti
 | `LITERT` | LiteRT | `2.19.0` | x86_64, ARM64 | no |
 | `DALI` | NVIDIA DALI | `2.2.0` | x86_64 only | yes |
 | `NERT` (default) | NERT (Neuriplo Engine Runtime, experimental) | `v0.2.0` | x86_64, ARM64 | no |
+| `XSE` | XSE (XLA Serving Engine, experimental) | `main-2026-11` | x86_64 only | no |
 <!-- /GEN:backend-overview -->
 
 ## Architecture
@@ -220,6 +221,7 @@ Per-backend install-path overrides:
 | `EXECUTORCH_DIR` | `$HOME/dependencies/executorch` |
 | `LITERT_DIR` | `$DEPENDENCY_ROOT/litert` |
 | `DALI_DIR` | `$DEPENDENCY_ROOT/dali` |
+| `XSE_DIR` | `$DEPENDENCY_ROOT/xse` |
 <!-- /GEN:cmake-dir-variables -->
 
 Per-backend version overrides (default from `versions.env`):
@@ -242,6 +244,7 @@ Per-backend version overrides (default from `versions.env`):
 | `LITERT_VERSION` | `2.19.0` |
 | `DALI_VERSION` | `2.2.0` |
 | `NERT_VERSION` | `v0.2.0` |
+| `XSE_VERSION` | `main-2026-11` |
 <!-- /GEN:cmake-version-variables -->
 
 #### Environment variables written by setup scripts
@@ -265,6 +268,7 @@ export LLAMACPP_DIR="$DEPENDENCY_ROOT/llamacpp"
 export EXECUTORCH_DIR="$HOME/dependencies/executorch"
 export LITERT_DIR="$DEPENDENCY_ROOT/litert"
 export DALI_DIR="$DEPENDENCY_ROOT/dali"
+export XSE_DIR="$DEPENDENCY_ROOT/xse"
 export LD_LIBRARY_PATH="\
 $ONNX_RUNTIME_DIR/lib:\
 $LIBTORCH_DIR/lib:\
@@ -279,6 +283,7 @@ $LLAMACPP_DIR/lib:\
 $EXECUTORCH_DIR/lib:\
 $LITERT_DIR/lib:\
 $DALI_DIR:\
+$XSE_DIR/lib:\
 $LD_LIBRARY_PATH"
 ```
 <!-- /GEN:env-variables -->
@@ -565,6 +570,7 @@ See [LOCAL_CI.md](LOCAL_CI.md) for installation and per-job examples.
 | LiteRT | .tflite | manual or app-provided `.tflite` model |
 | NVIDIA DALI | .dali | serialized offline by `export/dali/generate_yolo_pipeline.py` |
 | NERT (Neuriplo Engine Runtime, experimental) | ONNX | fixture exported by the ResNet-18 provisioning step (plan.md [T-27a]) |
+| XSE (XLA Serving Engine, experimental) | XLA SavedModel bundle (StableHLO + Orbax checkpoint) | exported via `xla_saved_model.save()` from JAX/Flax/Keras or PyTorch via torchax |
 <!-- /GEN:test-models-table -->
 
 ### DALI pipeline metadata and validation
@@ -651,6 +657,7 @@ time.
 | `setup_litert.sh` | LiteRT — formerly TensorFlow Lite - builds from TensorFlow source |
 | `setup_dali.sh` | NVIDIA DALI — GPU preprocessing, not an inference engine - extracts the C++ distribution from the nvidia-dali wheel |
 | _(none)_ | NERT (Neuriplo Engine Runtime, experimental) — experimental first-party engine, fetched from olibartfast/nert by CMake at the pinned release tag; no script needed |
+| _(none)_ | XSE (XLA Serving Engine, experimental) — experimental, requires building openxla/xla-serving from source; no official releases yet |
 | `build_cactus.sh` | Build the Cactus Docker image (ARM64 only) |
 <!-- /GEN:setup-scripts-table -->
 

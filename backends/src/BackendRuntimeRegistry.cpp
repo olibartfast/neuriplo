@@ -45,6 +45,9 @@
 #ifdef USE_NERT
 #include "NertRuntimeFactory.hpp"
 #endif
+#ifdef USE_XSE
+#include "XSERuntimeFactory.hpp"
+#endif
 
 #include <cstring>
 #include <memory>
@@ -107,6 +110,9 @@ std::vector<BackendRuntimeRegistration> build_registrations() {
 #endif
 #ifdef USE_NERT
     registrations.push_back({"NERT", "NERT (Neuriplo Engine Runtime)", &make_factory<NertRuntimeFactory>, false});
+#endif
+#ifdef USE_XSE
+    registrations.push_back({"XSE", "XSE (XLA Serving Engine)", &make_factory<XSERuntimeFactory>, false});
 #endif
     return registrations;
 }
