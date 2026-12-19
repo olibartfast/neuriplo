@@ -38,7 +38,7 @@ class ResolveSDKBaseTest(unittest.TestCase):
             rows = [entry for entry in entries if entry["backend"] == "LIBTORCH"]
             with self.subTest(job=job):
                 self.assertEqual(len(rows), 1)
-                self.assertEqual(rows[0]["base_image"], "ghcr.io/olibartfast/neuriplo/libtorch-deps")
+                self.assertEqual(rows[0]["base_image"], "ghcr.io/neuriplo/neuriplo/libtorch-deps")
                 self.assertEqual(rows[0]["base_fallback"], "base")
 
     def test_matrix_resolution(self):

@@ -196,7 +196,7 @@ Static variables:
 NERT is the default backend but is not a system dependency. `cmake/Nert.cmake`
 declares it with `FetchContent` at the release tag pinned by `NERT_VERSION` and
 builds it from source as a static library, so a bare configure needs CMake
-3.16+ and either network access to `olibartfast/nert` or
+3.16+ and either network access to `neuriplo/nert` or
 `-DFETCHCONTENT_SOURCE_DIR_NERT=/path/to/nert`, which uses a local checkout and
 fetches nothing. The default NERT build does not require or link OpenCV.
 Opting into OpenCV DNN with `-DDEFAULT_BACKEND=OPENCV_DNN` uses the system
@@ -650,7 +650,7 @@ time.
 | `setup_executorch.sh` | ExecuTorch — builds from source — do not delete cmake-out after install |
 | `setup_litert.sh` | LiteRT — formerly TensorFlow Lite - builds from TensorFlow source |
 | `setup_dali.sh` | NVIDIA DALI — GPU preprocessing, not an inference engine - extracts the C++ distribution from the nvidia-dali wheel |
-| _(none)_ | NERT (Neuriplo Engine Runtime, experimental) — experimental first-party engine, fetched from olibartfast/nert by CMake at the pinned release tag; no script needed |
+| _(none)_ | NERT (Neuriplo Engine Runtime, experimental) — experimental first-party engine, fetched from neuriplo/nert by CMake at the pinned release tag; no script needed |
 | `build_cactus.sh` | Build the Cactus Docker image (ARM64 only) |
 <!-- /GEN:setup-scripts-table -->
 
@@ -717,7 +717,7 @@ or full task/backend matrix correctness.
 
 ## Reusable LibTorch CI dependencies
 
-The SDK publisher builds `ghcr.io/olibartfast/neuriplo/libtorch-deps:<PYTORCH_VERSION>-cpu`
+The SDK publisher builds `ghcr.io/neuriplo/neuriplo/libtorch-deps:<PYTORCH_VERSION>-cpu`
 from the `libtorch_install` target. This Linux x86-64 CPU image contains the
 LibTorch C++ archive, matching Python CPU Torch exporter environment, compiler
 prerequisites and clang-tidy. It contains no model weights or project build.
