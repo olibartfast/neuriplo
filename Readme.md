@@ -3,7 +3,7 @@
 [![C++](https://img.shields.io/badge/language-C++17-blue.svg)](https://en.cppreference.com/w/cpp)
 [![CMake](https://img.shields.io/badge/build%20system-CMake-blue.svg)](https://cmake.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.11.2-blue.svg)](https://github.com/olibartfast/neuriplo/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.11.2-blue.svg)](https://github.com/neuriplo/neuriplo/releases/latest)
 
 ![Neuriplo](data/neuriplo.png)
 
@@ -15,7 +15,7 @@ an experimental first-party runtime developed in its own repository.
 Write your application once against `InferenceInterface`, then pick the runtime
 that fits your model and hardware at build time, without rewriting code around
 each vendor SDK. Neuriplo is the backend layer of
-[neuriplo-infer](https://github.com/olibartfast/neuriplo-infer).
+[neuriplo-infer](https://github.com/neuriplo/neuriplo-infer).
 
 **Start here, then go deeper:** this page is the short path: build, test, link.
 Per-backend setup, model formats and Docker workflows are in
@@ -39,7 +39,7 @@ behind the interface is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 Four steps on Ubuntu 24.04. The default backend is NERT (Neuriplo Engine
 Runtime), the first-party CPU engine: CMake fetches it from
-[olibartfast/nert](https://github.com/olibartfast/nert) at the commit pinned in
+[neuriplo/nert](https://github.com/neuriplo/nert) at the commit pinned in
 `versions.env`, so no vendor SDK is needed. That path requires CMake 3.16+ and
 network access on the first configure (or a local checkout, below).
 
@@ -57,7 +57,7 @@ requires nor links it.
 ### 2. Build
 
 ```bash
-git clone https://github.com/olibartfast/neuriplo.git
+git clone https://github.com/neuriplo/neuriplo.git
 cd neuriplo
 cmake -S . -B build            # fetches NERT at NERT_VERSION
 cmake --build build --parallel
@@ -110,7 +110,7 @@ cmake --build build --parallel
 ## Using the Library
 
 Link against `neuriplo` and include the setup header
-([full example](https://github.com/olibartfast/neuriplo-infer/blob/master/app/CMakeLists.txt)):
+([full example](https://github.com/neuriplo/neuriplo-infer/blob/master/app/CMakeLists.txt)):
 
 ```cmake
 target_link_libraries(your_project PRIVATE neuriplo)
@@ -172,7 +172,7 @@ and examples.
 > configure fetches the released engine tag pinned by `NERT_VERSION` in
 > `versions.env` (CMake 3.16+, network access); build against a local checkout
 > with `-DFETCHCONTENT_SOURCE_DIR_NERT=<path>`. The pin is
-> [NERT v0.2.0](https://github.com/olibartfast/nert/releases/tag/v0.2.0), which
+> [NERT v0.2.0](https://github.com/neuriplo/nert/releases/tag/v0.2.0), which
 > loads supported ONNX forms declared at opset 11 and above, rejecting
 > unsupported operator/schema forms explicitly. Convert models below opset 11
 > with `onnx.version_converter` and validate their outputs. Build with `-DNEURIPLO_NERT_CUDA=ON` (needs nvcc) to enable the CUDA
@@ -181,7 +181,7 @@ and examples.
 > detection; YOLO11 segmentation and pose; YOLO26 detection, segmentation and
 > pose) and on ViT, ViTPose, Depth Anything V2, VideoMAE, ViViT and TimeSformer.
 > RAFT and open-vocabulary coverage continue in the
-> [NERT repository](https://github.com/olibartfast/nert).
+> [NERT repository](https://github.com/neuriplo/nert).
 
 Several backends can be compiled into one library (`-DNEURIPLO_BACKENDS`), or
 built as runtime-loaded plugins (`-DNEURIPLO_PLUGIN_BACKENDS`). A bare
@@ -231,7 +231,7 @@ architecture and GPU support, and model sources are in
 |----------|--------|
 | **[docs/DEPENDENCY_MANAGEMENT.md](docs/DEPENDENCY_MANAGEMENT.md)** | Per-backend setup, model formats, Docker workflows, version validation |
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | Adapter, Bridge, Abstract Factory, Decorator and State design of the backend layer |
-| **[NERT](https://github.com/olibartfast/nert)** | The NERT engine (separate repository): layout, build and tests |
+| **[NERT](https://github.com/neuriplo/nert)** | The NERT engine (separate repository): layout, build and tests |
 | **[docs/C_API.md](docs/C_API.md)** | Stable C ABI and C++ wrapper for third-party applications |
 | **[docs/ADDING_BACKEND.md](docs/ADDING_BACKEND.md)** | Implementing and registering a new backend |
 | **[docs/PLUGIN_BACKENDS.md](docs/PLUGIN_BACKENDS.md)** | Multi-backend builds and the plugin ABI |

@@ -1,6 +1,6 @@
 # NERT backend module: the experimental first-party engine.
 #
-# The engine lives in its own repository (https://github.com/olibartfast/nert)
+# The engine lives in its own repository (https://github.com/neuriplo/nert)
 # and is consumed with FetchContent at the commit pinned by NERT_VERSION in
 # versions.env. The adapter in backends/nert/src is the only place the engine
 # and the backend abstraction meet and is compiled into the neuriplo target
@@ -16,7 +16,7 @@
 include(FetchContent)
 
 FetchContent_Declare(nert
-    GIT_REPOSITORY https://github.com/olibartfast/nert.git
+    GIT_REPOSITORY https://github.com/neuriplo/nert.git
     GIT_TAG ${NERT_VERSION}
 )
 

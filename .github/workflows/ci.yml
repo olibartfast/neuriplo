@@ -586,7 +586,7 @@ jobs:
 
   # =============================================================
   # NERT Backend (specs/2026-10-01-yolo26-native, Y12)
-  # Experimental first-party engine, fetched from olibartfast/nert at the
+  # Experimental first-party engine, fetched from neuriplo/nert at the
   # NERT_VERSION pin (its own engine_* suites run in the NERT repository).
   # No vendor SDK, so no Docker image. The parity harnesses need ONNX Runtime
   # plus the pinned torch export stack, hence this runs inside the onnx-runtime builder image.

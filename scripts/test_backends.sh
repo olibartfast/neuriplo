@@ -409,7 +409,7 @@ check_backend_availability() {
             fi
             ;;
         "NERT")
-            # NERT is fetched from olibartfast/nert by CMake FetchContent, or
+            # NERT is fetched from neuriplo/nert by CMake FetchContent, or
             # built from a local checkout via -DFETCHCONTENT_SOURCE_DIR_NERT.
             # There is no system package or setup script to detect; only the
             # CMake version gate matters.
