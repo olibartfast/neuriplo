@@ -38,7 +38,7 @@ loads a plugin, applies the host's plugin validation (see
 The existing C++ API (`InferenceBackendSetup.hpp`, `InferenceInterface`) is
 unchanged. It passes STL types and exceptions across the library boundary, so
 it is only safe for applications built with the same toolchain as
-`libneuriplo`, as [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer)
+`libneuriplo`, as [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer)
 is.
 
 ## Installing and linking
