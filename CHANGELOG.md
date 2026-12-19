@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.11.5] - 2026-12-19
+
+### Changed
+- Build, CI, SDK base-image, and documentation references now use the `neuriplo` GitHub organization.
+- SDK base images publish to and are consumed from `ghcr.io/neuriplo/neuriplo/...`.
+- CMake `FetchContent` fetches `nert` from `github.com/neuriplo/nert`.
+
 ## [0.11.4] - 2026-11-28
 
 ### Validated
@@ -590,19 +597,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - GTest-based test suite
 - Git-flow branch policy enforcement via GitHub Actions
 
-[Unreleased]: https://github.com/olibartfast/neuriplo/compare/v0.11.3...HEAD
-[0.11.3]: https://github.com/olibartfast/neuriplo/compare/v0.11.2...v0.11.3
-[0.11.2]: https://github.com/olibartfast/neuriplo/compare/v0.11.1...v0.11.2
-[0.11.1]: https://github.com/olibartfast/neuriplo/compare/v0.11.0...v0.11.1
-[0.11.0]: https://github.com/olibartfast/neuriplo/compare/v0.10.0...v0.11.0
-[0.10.0]: https://github.com/olibartfast/neuriplo/compare/v0.9.1...v0.10.0
-[0.9.1]: https://github.com/olibartfast/neuriplo/compare/v0.9.0...v0.9.1
-[0.9.0]: https://github.com/olibartfast/neuriplo/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/olibartfast/neuriplo/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/olibartfast/neuriplo/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/olibartfast/neuriplo/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/olibartfast/neuriplo/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/olibartfast/neuriplo/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/olibartfast/neuriplo/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/olibartfast/neuriplo/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/olibartfast/neuriplo/releases/tag/v0.1.0
+[Unreleased]: https://github.com/neuriplo/neuriplo/compare/v0.11.5...HEAD
+[0.11.5]: https://github.com/neuriplo/neuriplo/compare/v0.11.4...v0.11.5
+[0.11.3]: https://github.com/neuriplo/neuriplo/compare/v0.11.2...v0.11.3
+[0.11.2]: https://github.com/neuriplo/neuriplo/compare/v0.11.1...v0.11.2
+[0.11.1]: https://github.com/neuriplo/neuriplo/compare/v0.11.0...v0.11.1
+[0.11.0]: https://github.com/neuriplo/neuriplo/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/neuriplo/neuriplo/compare/v0.9.1...v0.10.0
+[0.9.1]: https://github.com/neuriplo/neuriplo/compare/v0.9.0...v0.9.1
+[0.9.0]: https://github.com/neuriplo/neuriplo/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/neuriplo/neuriplo/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/neuriplo/neuriplo/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/neuriplo/neuriplo/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/neuriplo/neuriplo/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/neuriplo/neuriplo/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/neuriplo/neuriplo/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/neuriplo/neuriplo/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/neuriplo/neuriplo/releases/tag/v0.1.0
